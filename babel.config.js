@@ -14,7 +14,6 @@ module.exports = function (api) {
           [
             '@babel/preset-env',
             {
-              loose: false,
               targets: {node: true},
             },
           ],
