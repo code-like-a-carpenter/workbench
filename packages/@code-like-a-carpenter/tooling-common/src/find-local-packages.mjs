@@ -1,7 +1,7 @@
 import assert from 'node:assert';
 import {readFile} from 'node:fs/promises';
 
-import findUp from 'find-up';
+import {findUp} from 'find-up';
 import {glob} from 'glob';
 
 import {readPackageJson} from './filesystem.mjs';
