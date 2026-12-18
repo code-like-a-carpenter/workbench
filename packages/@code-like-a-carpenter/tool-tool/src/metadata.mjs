@@ -1,7 +1,7 @@
 import {lstat, readdir} from 'node:fs/promises';
 import path from 'node:path';
 
-import findUp from 'find-up';
+import {findUp} from 'find-up';
 import camelCase from 'lodash.camelcase';
 import kebabCase from 'lodash.kebabcase';
 import upperFirst from 'lodash.upperfirst';
