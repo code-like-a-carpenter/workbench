@@ -1,4 +1,4 @@
-// Jest Snapshot v1, https://goo.gl/fbAQLP
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
 
 exports[`cli-plugin-stack-name formats a project name 1`] = `"CodeLikeACarpenterToolingCommon"`;
 

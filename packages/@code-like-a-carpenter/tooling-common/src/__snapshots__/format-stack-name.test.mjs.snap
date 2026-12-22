@@ -1,4 +1,4 @@
-// Jest Snapshot v1, https://goo.gl/fbAQLP
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
 
 exports[`formatStackName() converts a project name to a stack name 1`] = `"CodeLikeACarpenterToolingCommon"`;
 
