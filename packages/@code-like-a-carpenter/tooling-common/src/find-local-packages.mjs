@@ -1,7 +1,6 @@
 import assert from 'node:assert';
 import {readFile} from 'node:fs/promises';
 
-import findUp from 'find-up';
 import {glob} from 'glob';
 
 import {readPackageJson} from './filesystem.mjs';
@@ -10,6 +9,9 @@ import {readPackageJson} from './filesystem.mjs';
  * @returns {Promise<Map<string, string>>} A map of package names to their package.json file paths
  */
 export async function findLocalPackages() {
+  // Loaded on demand: find-up is ESM-only, and Jest's example environment
+  // requires this package's CJS build (for getStackName) without calling this.
+  const {findUp} = await import('find-up');
   const packagePath = await findUp('package.json');
   assert(packagePath, 'Could not find package.json');
   assert(
