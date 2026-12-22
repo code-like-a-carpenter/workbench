@@ -72,6 +72,11 @@ const config = {
         .flatMap((packagePath) => [
           `<rootDir>/${packagePath}/**/?(*.)+(test).[tj]s?(x)`,
         ]),
+      // The environment loads tooling-common's CJS build, which requires the
+      // ESM-only find-up 8. Transpiled to CJS, find-up requires unicorn-magic,
+      // whose exports have no `require` condition, so Node must load find-up
+      // natively. No example test imports find-up through Jest's runtime.
+      transformIgnorePatterns: ['.*\\.mjs', '/node_modules/find-up/'],
     },
   ],
   reporters: [
