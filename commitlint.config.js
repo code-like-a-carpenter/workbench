@@ -17,6 +17,7 @@ module.exports = {
   // IS_DBOT keys on the branch name, so it misses Dependabot commits carried on
   // another branch, such as a fix PR stacked on the bot's branch.
   ignores: [
+    /** @param {string} message */
     (message) =>
       /^Signed-off-by: dependabot\[bot\] <support@github\.com>$/m.test(message),
   ],
