@@ -14,6 +14,9 @@ const ignoreLength = IS_MERGEQUEUE || IS_DBOT;
 
 module.exports = {
   extends: ['@commitlint/config-conventional'],
+  // Dependabot commits reach other branches too (e.g. fix PRs stacked on a
+  // Dependabot branch), where IS_DBOT is false.
+  ignores: [(message) => message.includes('Signed-off-by: dependabot[bot]')],
   rules: {
     'body-max-line-length': [2, 'always', ignoreLength ? Infinity : 100],
     'footer-max-line-length': [2, 'always', ignoreLength ? Infinity : 100],
