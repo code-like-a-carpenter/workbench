@@ -3,7 +3,7 @@ import {mkdir, readFile, writeFile} from 'node:fs/promises';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 
-import findUp from 'find-up';
+import {findUp} from 'find-up';
 import kebabCase from 'lodash.kebabcase';
 
 import {assert} from '@code-like-a-carpenter/assert';
